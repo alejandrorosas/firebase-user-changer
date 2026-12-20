@@ -30,11 +30,11 @@ async function setupFirebaseRule() {
             "action": {
                 "type": "redirect",
                 "redirect": {
-                    "regexSubstitution": `https://console.firebase.google.com/u/${firebase_user_id}/\\2`
+                    "regexSubstitution": `https://console.firebase.google.com/u/${firebase_user_id}/\\1`
                 }
             },
             "condition": {
-                "regexFilter": `^https?:\/\/console\.firebase\.google\.com\/u\/(\\d*)\/(.*)`,
+                "regexFilter": `^https?://console\\.firebase\\.google\\.com/(?:u/\\d*/)?(.*)`,
                 "resourceTypes": ["main_frame"],
                 "requestDomains": ["console.firebase.google.com"]
             }

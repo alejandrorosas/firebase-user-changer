@@ -46,7 +46,7 @@ describe('service_worker.js', () => {
             action: expect.objectContaining({
               type: 'redirect',
               redirect: expect.objectContaining({
-                regexSubstitution: 'https://console.firebase.google.com/u/1/\\2'
+                regexSubstitution: 'https://console.firebase.google.com/u/1/\\1'
               })
             })
           })
@@ -145,11 +145,22 @@ describe('service_worker.js', () => {
         shouldMatch: true
       },
       {
-        input: 'https://firebase.google.com/',
-        shouldMatch: false
+        input: 'https://console.firebase.google.com/',
+        expected: 'https://console.firebase.google.com/u/99/',
+        shouldMatch: true
       },
       {
         input: 'https://console.firebase.google.com/project/my-awesome-project',
+        expected: 'https://console.firebase.google.com/u/99/project/my-awesome-project',
+        shouldMatch: true
+      },
+      {
+        input: 'https://console.firebase.google.com/project/api-project-768202461730/testlab/histories/bh.c0dcc39d020fb95/matrices/4774665393733526056',
+        expected: 'https://console.firebase.google.com/u/99/project/api-project-768202461730/testlab/histories/bh.c0dcc39d020fb95/matrices/4774665393733526056',
+        shouldMatch: true
+      },
+      {
+        input: 'https://firebase.google.com/',
         shouldMatch: false
       }
     ];
